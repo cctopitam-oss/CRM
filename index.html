@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075b32">
+<meta name="description" content="Free offline Gold Loan Lead CRM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<title>Gold Loan CRM</title>
+<style>
+:root{--green:#075b32;--green2:#0b7a43;--gold:#f4c430;--bg:#f3f6f3;--ink:#17231b;--muted:#66736a;--line:#dce5dd;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#064b2a,#0b7a43);color:white;padding:20px 16px 18px;border-bottom:4px solid var(--gold)}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:22px;margin:0}header p{margin:5px 0 0;color:#e4f3e8;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}.tabs{display:flex;gap:8px;margin:0 0 14px}.tab{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 8px;background:white;color:var(--green);font-weight:700}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #163a1b0a}
+h2{font-size:18px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:#34443a}
+input,select,textarea{width:100%;border:1px solid #cbd8ce;border-radius:10px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline-color:var(--green)}textarea{min-height:78px;resize:vertical}
+button{font:inherit;cursor:pointer}.primary,.secondary,.danger,.action{border:0;border-radius:11px;padding:12px 14px;font-weight:750}.primary{background:var(--green);color:#fff}.secondary{background:#e8f3eb;color:var(--green)}.danger{background:#fff0ef;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f1f8f2;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.searchrow{display:flex;gap:8px;margin-bottom:10px}.searchrow input{flex:1}.lead{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}.leadhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.leadname{font-weight:800;font-size:16px;overflow-wrap:anywhere}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#e9f5ec;color:var(--green);font-weight:800;white-space:nowrap}.pill.exp{background:#fff4d6;color:#805900}.leadmeta{font-size:13px;color:#526057;margin-top:5px;overflow-wrap:anywhere}.leadbuttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.leadbuttons a,.leadbuttons button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:10px 8px;font-weight:750;font-size:13px}.call{background:#e5f5e9;color:#075b32}.share{background:#e8f1ff;color:#174d9a}.edit{background:#f0f1f2;color:#303b34}.empty{text-align:center;color:var(--muted);padding:22px 8px}.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#fff8df;color:#654e00;font-size:12px;margin-top:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17231b;color:#fff;padding:12px 16px;border-radius:12px;max-width:90%;z-index:5;box-shadow:0 5px 20px #0003}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{gap:6px}.stat b{font-size:19px}.tabs{position:sticky;top:0;z-index:2;background:var(--bg);padding:5px 0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>💚 Gold Loan CRM</h1><p>Lead Manager · Offline · Free</p></div><span style="font-size:27px">🪙</span></div></header>
+<main>
+<div class="stats">
+ <div class="stat"><b id="totalCount">0</b><span>Total Leads</span></div>
+ <div class="stat"><b id="freshCount">0</b><span>Fresh</span></div>
+ <div class="stat"><b id="expCount">0</b><span>Experienced</span></div>
+</div>
+<div class="tabs" style="margin-top:14px"><button class="tab active" id="addTab">＋ Add Lead</button><button class="tab" id="listTab">☷ Lead List</button><button class="tab" id="backupTab">⇅ Backup</button></div>
+
+<section id="addPanel" class="card">
+<h2 id="formTitle">Add New Lead</h2>
+<form id="leadForm">
+<div class="grid">
+ <div class="field full"><label for="leadName">Lead Name *</label><input id="leadName" maxlength="100" required placeholder="Enter customer name"></div>
+ <div class="field"><label for="mobile">Mobile Number *</label><input id="mobile" inputmode="numeric" maxlength="15" required placeholder="10-digit number"></div>
+ <div class="field"><label for="mobile2">Mobile Number 2</label><input id="mobile2" inputmode="numeric" maxlength="15" placeholder="Alternate number"></div>
+ <div class="field"><label for="source">Lead Source</label><input id="source" maxlength="80" placeholder="e.g. Reference, Facebook"></div>
+ <div class="field"><label for="leadType">Lead Type *</label><select id="leadType" required><option value="Fresh">Fresh</option><option value="Experienced">Experienced</option></select></div>
+ <div class="field full"><label for="feedback">Feedback</label><textarea id="feedback" maxlength="1000" placeholder="Call notes, customer interest, follow-up details..."></textarea></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="saveBtn">Save Lead</button><button class="secondary hidden" type="button" id="cancelEdit">Cancel Edit</button></div>
+<div class="notice">Duplicate protection checks the primary mobile number against all saved leads. Numbers are saved on this device only.</div>
+</form></section>
+
+<section id="listPanel" class="card hidden"><h2>Lead List</h2>
+<div class="searchrow"><input id="search" placeholder="Search name or mobile number..."><select id="filter" style="max-width:135px"><option value="All">All Types</option><option>Fresh</option><option>Experienced</option></select></div>
+<div id="leadList"></div>
+</section>
+
+<section id="backupPanel" class="card hidden"><h2>Backup & Restore</h2>
+<p style="font-size:14px">Export your CRM records regularly so you can restore them if you change or reset your phone.</p>
+<div class="actions"><button class="primary" id="exportBtn">Export CSV Backup</button><button class="secondary" id="exportJsonBtn">Export Full Backup</button></div>
+<div style="margin-top:15px"><label for="importFile">Restore from CSV or JSON backup</label><input id="importFile" type="file" accept=".csv,.json,text/csv,application/json"></div>
+<div class="notice">CSV opens in Excel. Full JSON backup is recommended for restoring all fields. Keep your backup private because it contains customer phone numbers.</div>
+</section>
+<p class="muted" style="text-align:center">Your customer data stays in this browser on this device. No cloud sync or automatic backup.</p>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const CAPTION = `🌟 GOLD LOAN – সহজ, দ্রুত ও নিরাপদ!
+🌟 সহজ শর্তে গোল্ড লোন – আপনার বিশ্বস্ত পরিষেবা!
+
+আপনার জন্য রয়েছে আকর্ষণীয় সুবিধাসমূহ:
+
+1️⃣ Quick Loan Approval | দ্রুত লোন অনুমোদন
+মাত্র ৩০ মিনিটে লোন অনুমোদন।
+
+2️⃣ Transparent Valuation | স্বচ্ছ মূল্যায়ন
+আপনার সোনার সঠিক ও স্বচ্ছ মূল্যায়ন।
+
+3️⃣ Bank Vault Facility | ব্যাংক ভল্ট সুবিধা
+আপনার সোনা থাকবে নিরাপদ ও সুরক্ষিত।
+
+4️⃣ Loan Starting from ₹25,000 | লোন শুরু ₹২৫,০০০ থেকে।
+
+5️⃣ Flexible Repayment | নমনীয় পরিশোধের বিকল্প
+৬–৩৯ মাসের সুবিধা (EMI, MIS ও Bullet Repayment)।
+
+6️⃣ Minimum Documents | ন্যূনতম নথিপত্র
+• Aadhaar Card | আধার কার্ড
+• PAN Card | প্যান কার্ড
+• Bank Passbook | ব্যাংক পাসবুক
+
+7️⃣ Gold Loan Transfer Facility | গোল্ড লোন ট্রান্সফার সুবিধা
+এখন উপলব্ধ – WITHOUT ANY CHARGES! | কোনো চার্জ ছাড়াই!
+
+8️⃣ Doorstep Banking & Mobile Banking | ঘরে বসে ব্যাংকিং পরিষেবা
+পাবেন ঘরে বসে ব্যাংক অ্যাকাউন্ট পরিষেবা ও মোবাইল ব্যাংকিং।
+
+📞 For Enquiry / যোগাযোগ: 7044385038
+
+📍 Pansila Branch | পানশিলা ব্রাঞ্চ
+
+✨ আজই যোগাযোগ করুন এবং গোল্ড লোন সম্পর্কে বিস্তারিত জানুন।
+
+Terms & Conditions Apply | শর্তাবলী প্রযোজ্য।`;
+const KEY='goldLoanCRM.v1'; let leads=load(); let editingId=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(leads));render()}
+function norm(v){return (v||'').replace(/\D/g,'')}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2600)}
+function showTab(which){['add','list','backup'].forEach(x=>{document.getElementById(x+'Panel').classList.toggle('hidden',x!==which);document.getElementById(x+'Tab').classList.toggle('active',x===which)})}
+['add','list','backup'].forEach(x=>document.getElementById(x+'Tab').onclick=()=>showTab(x));
+function clearForm(){document.getElementById('leadForm').reset();editingId=null;document.getElementById('formTitle').textContent='Add New Lead';document.getElementById('saveBtn').textContent='Save Lead';document.getElementById('cancelEdit').classList.add('hidden')}
+document.getElementById('cancelEdit').onclick=clearForm;
+document.getElementById('leadForm').addEventListener('submit',e=>{
+ e.preventDefault();const mobile=norm(document.getElementById('mobile').value), mobile2=norm(document.getElementById('mobile2').value);
+ if(mobile.length<10||mobile.length>15){toast('Enter a valid primary mobile number.');return}
+ if(mobile2 && (mobile2.length<10||mobile2.length>15)){toast('Check the alternate mobile number.');return}
+ const numbers=[mobile,mobile2].filter(Boolean);
+ if(new Set(numbers).size!==numbers.length){toast('Primary and alternate numbers must be different.');return}
+ const duplicate=leads.find(x=>x.id!==editingId&&numbers.some(n=>n===norm(x.mobile)||n===norm(x.mobile2)));
+ if(duplicate){toast('This mobile number is already saved in another lead (primary or alternate).');return}
+ const wasEditing=Boolean(editingId);
+ const record={id:editingId||String(Date.now()),name:document.getElementById('leadName').value.trim(),mobile,mobile2,source:document.getElementById('source').value.trim(),type:document.getElementById('leadType').value,feedback:document.getElementById('feedback').value.trim(),updatedAt:new Date().toISOString()};
+ if(!record.name){toast('Enter lead name.');return}
+ if(editingId){leads=leads.map(x=>x.id===editingId?record:x)}else{record.createdAt=record.updatedAt;leads.unshift(record)}
+ persist();clearForm();showTab('list');toast(wasEditing?'Lead updated.':'Lead saved successfully.');
+});
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ document.getElementById('totalCount').textContent=leads.length;document.getElementById('freshCount').textContent=leads.filter(x=>x.type==='Fresh').length;document.getElementById('expCount').textContent=leads.filter(x=>x.type==='Experienced').length;
+ const q=(document.getElementById('search').value||'').toLowerCase(), f=document.getElementById('filter').value;
+ const found=leads.filter(x=>(f==='All'||x.type===f)&&[x.name,x.mobile,x.mobile2,x.source,x.feedback].join(' ').toLowerCase().includes(q));
+ const root=document.getElementById('leadList');
+ if(!found.length){root.innerHTML='<div class="empty">No leads found. Add your first lead.</div>';return}
+ root.innerHTML=found.map(x=>`<article class="lead"><div class="leadhead"><div><div class="leadname">${esc(x.name)}</div><div class="leadmeta">📱 ${esc(x.mobile)}${x.mobile2?' · '+esc(x.mobile2):''}</div></div><span class="pill ${x.type==='Experienced'?'exp':''}">${esc(x.type)}</span></div><div class="leadmeta">Source: ${esc(x.source||'Not specified')}</div>${x.feedback?`<div class="leadmeta">Feedback: ${esc(x.feedback)}</div>`:''}<div class="leadbuttons"><a class="call" href="tel:${esc(x.mobile)}">📞 Call</a><button class="share" data-share="${esc(x.id)}">WhatsApp + Poster</button><button class="edit" data-edit="${esc(x.id)}">Edit</button><button class="edit" data-delete="${esc(x.id)}">Delete</button></div></article>`).join('');
+ root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLead(b.dataset.edit));
+ root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteLead(b.dataset.delete));
+ root.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareLead(b.dataset.share));
+}
+function editLead(id){const x=leads.find(v=>v.id===id);if(!x)return;editingId=id;for(const [k,id2] of Object.entries({name:'leadName',mobile:'mobile',mobile2:'mobile2',source:'source',type:'leadType',feedback:'feedback'}))document.getElementById(id2).value=x[k]||'';document.getElementById('formTitle').textContent='Edit Lead';document.getElementById('saveBtn').textContent='Update Lead';document.getElementById('cancelEdit').classList.remove('hidden');showTab('add');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteLead(id){const x=leads.find(v=>v.id===id);if(!x||!confirm('Delete lead '+x.name+'? This cannot be undone.'))return;leads=leads.filter(v=>v.id!==id);persist();toast('Lead deleted.')}
+async function shareLead(id){
+ const x=leads.find(v=>v.id===id);if(!x)return;
+ const msg=`Hello ${x.name},\n\n${CAPTION}`;
+ try{
+  const response=await fetch('assets/gold-loan-poster.png');const blob=await response.blob();const file=new File([blob],'Gold-Loan-Offer.png',{type:blob.type||'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],text:msg,title:'Gold Loan Offer'});return}
+  if(navigator.share){await navigator.share({text:msg,title:'Gold Loan Offer'});toast('Choose WhatsApp. Attach the poster from your phone if needed.');return}
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');toast('WhatsApp opened. Attach the poster manually.');
+ }catch(err){if(err.name!=='AbortError'){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');toast('Share the poster manually in WhatsApp.')}}}
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+document.getElementById('exportBtn').onclick=()=>{const cols=['name','mobile','mobile2','source','type','feedback','createdAt','updatedAt'];download('gold-loan-leads.csv',[cols.join(','),...leads.map(x=>cols.map(k=>csvCell(x[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')};
+document.getElementById('exportJsonBtn').onclick=()=>download('gold-loan-crm-backup.json',JSON.stringify({version:1,leads},null,2),'application/json');
+document.getElementById('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const txt=await file.text();let incoming;if(file.name.toLowerCase().endsWith('.json')){const j=JSON.parse(txt);incoming=Array.isArray(j)?j:j.leads}else{const rows=parseCSV(txt);const h=rows.shift().map(s=>s.trim());incoming=rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||''])))}if(!Array.isArray(incoming))throw Error('Invalid backup');let count=0;for(const x of incoming){const m=norm(x.mobile);if(!x.name||m.length<10||leads.some(y=>norm(y.mobile)===m))continue;leads.push({id:String(Date.now())+'-'+count++,name:x.name,mobile:m,mobile2:norm(x.mobile2),source:x.source||'',type:x.type==='Experienced'?'Experienced':'Fresh',feedback:x.feedback||'',createdAt:x.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()})}persist();toast(count+' new lead(s) imported. Duplicates skipped.')}catch(err){toast('Could not import file. Check the backup format.')}e.target.value=''};
+function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'&&q&&s[i+1]==='"'){v+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);rows.push(row)}return rows}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
